@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>AstroLive Daily — Your Cosmic Habit</title>
+  <meta name="description"
+    content="Your personalized daily cosmic reading. Build streaks, discover compatibility, and connect with astrologers — all in one place." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Cinzel+Decorative:wght@400;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Icon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>" />
+
+  <!-- Stylesheets -->
+  <style>
+/* ═══════════════════════════════════════════════
+   ASTROLIVE DAILY — Complete Styling System
+   ═══════════════════════════════════════════════ */
+
+/* ── CSS Custom Properties ── */
+:root {
+  /* Colors */
+  --deep-navy:    #060913;
+  --navy:         #0B0F24;
+  --navy-light:   #111836;
+  --indigo:       #1A2456;
+  --indigo-mid:   #243070;
+  --violet:       #6B47DC;
+  --violet-light: #8A6EF0;
+  --violet-glow:  rgba(107, 71, 220, 0.35);
+  --gold:         #F5C842;
+  --gold-soft:    #E8A23A;
+  --gold-glow:    rgba(245, 200, 66, 0.4);
+  --rose:         #E8618C;
+  --rose-soft:    #F28BAB;
+  --star-white:   #EEF2FF;
+  --muted:        rgba(238, 242, 255, 0.45);
+  --muted-light:  rgba(238, 242, 255, 0.65);
+  --glass-bg:     rgba(26, 36, 86, 0.55);
+  --glass-border: rgba(107, 71, 220, 0.3);
+  --success:      #4ADE80;
+
+  /* Typography */
+  --font-display: 'Cinzel', 'Georgia', serif;
+  --font-deco:    'Cinzel Decorative', 'Georgia', serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radii */
+  --radius-sm:  8px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --radius-xl:  32px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-glow-violet: 0 0 30px rgba(107, 71, 220, 0.4), 0 0 60px rgba(107, 71, 220, 0.15);
+  --shadow-glow-gold:   0 0 20px rgba(245, 200, 66, 0.5), 0 0 40px rgba(245, 200, 66, 0.2);
+  --shadow-card:        0 4px 32px rgba(0, 0, 0, 0.5);
+  --shadow-nav:         0 -4px 30px rgba(0, 0, 0, 0.6);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow:   600ms ease;
+
+  /* Layout */
+  --max-width: 430px;
+  --nav-height: 72px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  height: 100%;
+  font-family: var(--font-body);
+  background-color: var(--deep-navy);
+  color: var(--star-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── App Shell ── */
+.app-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Star Field Canvas ── */
+.star-field-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Screen Container ── */
+.app-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--nav-height) + var(--space-6));
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen--no-nav {
+  padding-bottom: var(--space-8);
+}
+
+/* ── Glass Card ── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-card--gold {
+  border-color: rgba(245, 200, 66, 0.35);
+  background: linear-gradient(135deg, rgba(26, 36, 86, 0.7), rgba(30, 20, 60, 0.7));
+}
+
+.glass-card--violet {
+  border-color: rgba(107, 71, 220, 0.4);
+  background: linear-gradient(135deg, rgba(107, 71, 220, 0.15), rgba(26, 36, 86, 0.8));
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 14px 28px;
+  letter-spacing: 0.02em;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--violet), var(--violet-light));
+  color: white;
+  box-shadow: 0 4px 20px rgba(107, 71, 220, 0.45);
+}
+.btn--primary:hover {
+  box-shadow: var(--shadow-glow-violet);
+  transform: translateY(-1px);
+}
+
+.btn--gold {
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+  color: var(--deep-navy);
+  box-shadow: 0 4px 20px rgba(245, 200, 66, 0.35);
+  font-weight: 700;
+}
+.btn--gold:hover {
+  box-shadow: var(--shadow-glow-gold);
+  transform: translateY(-1px);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--muted-light);
+  border: 1px solid var(--glass-border);
+}
+.btn--ghost:hover {
+  background: var(--glass-bg);
+  color: var(--star-white);
+  border-color: var(--violet-light);
+}
+
+.btn--rose {
+  background: linear-gradient(135deg, #C4416A, var(--rose));
+  color: white;
+  box-shadow: 0 4px 20px rgba(232, 97, 140, 0.35);
+}
+.btn--rose:hover {
+  box-shadow: 0 0 30px rgba(232, 97, 140, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ── Typography ── */
+.text-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.text-deco {
+  font-family: var(--font-deco);
+  letter-spacing: 0.06em;
+}
+
+.text-gold { color: var(--gold); }
+.text-violet { color: var(--violet-light); }
+.text-muted { color: var(--muted); }
+.text-muted-light { color: var(--muted-light); }
+.text-rose { color: var(--rose-soft); }
+
+.text-center { text-align: center; }
+.text-xs  { font-size: 12px; }
+.text-sm  { font-size: 13px; }
+.text-base{ font-size: 15px; }
+.text-lg  { font-size: 18px; }
+.text-xl  { font-size: 22px; }
+.text-2xl { font-size: 28px; }
+.text-3xl { font-size: 36px; }
+
+/* ── Form Elements ── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted-light);
+}
+
+.form-input {
+  background: rgba(11, 15, 36, 0.7);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  color: var(--star-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  padding: 14px 16px;
+  width: 100%;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--violet-light);
+  box-shadow: 0 0 0 3px rgba(107, 71, 220, 0.2);
+}
+
+.form-input::placeholder {
+  color: rgba(238, 242, 255, 0.3);
+}
+
+.form-hint {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.badge--gold {
+  background: rgba(245, 200, 66, 0.15);
+  border: 1px solid rgba(245, 200, 66, 0.4);
+  color: var(--gold);
+}
+
+.badge--violet {
+  background: rgba(107, 71, 220, 0.15);
+  border: 1px solid rgba(107, 71, 220, 0.35);
+  color: var(--violet-light);
+}
+
+/* ── Animations ── */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.85); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: var(--shadow-glow-violet); }
+  50%       { box-shadow: 0 0 50px rgba(107,71,220,0.6), 0 0 100px rgba(107,71,220,0.25); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: var(--shadow-glow-gold); }
+  50%       { box-shadow: 0 0 40px rgba(245,200,66,0.7), 0 0 80px rgba(245,200,66,0.3); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-slide-up   { animation: slide-up 0.5s ease forwards; }
+.animate-fade-in    { animation: fade-in 0.6s ease forwards; }
+.animate-scale-in   { animation: scale-in 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.animate-float      { animation: float 4s ease-in-out infinite; }
+
+.delay-1 { animation-delay: 0.1s; opacity: 0; }
+.delay-2 { animation-delay: 0.2s; opacity: 0; }
+.delay-3 { animation-delay: 0.3s; opacity: 0; }
+.delay-4 { animation-delay: 0.4s; opacity: 0; }
+.delay-5 { animation-delay: 0.5s; opacity: 0; }
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold), #FDE68A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-violet {
+  background: linear-gradient(135deg, var(--violet-light), #B39DFF, var(--violet));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, var(--gold-soft) 0%, #FDE68A 40%, var(--gold) 60%, var(--gold-soft) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ── Layout Helpers ── */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.w-full { width: 100%; }
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mt-8 { margin-top: var(--space-8); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+
+/* ── Bottom Nav ── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--max-width);
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: rgba(6, 9, 19, 0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(107, 71, 220, 0.2);
+  box-shadow: var(--shadow-nav);
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.bottom-nav__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1;
+  height: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color var(--transition-normal);
+}
+
+.bottom-nav__item:hover { color: var(--violet-light); }
+.bottom-nav__item--active { color: var(--gold); }
+.bottom-nav__icon { width: 22px; height: 22px; }
+.bottom-nav__label { font-size: 10px; font-weight: 600; text-transform: uppercase; }
+.bottom-nav__dot {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
+}
+
+/* ── Onboarding ── */
+.onboarding {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8) var(--space-6) var(--space-10);
+  gap: var(--space-6);
+  position: relative;
+}
+
+.onboarding::before {
+  content: '';
+  position: absolute;
+  top: -80px; left: 50%;
+  transform: translateX(-50%);
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(107, 71, 220, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.onboarding__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-8);
+}
+
+.onboarding__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.onboarding__logo-star { font-size: 20px; filter: drop-shadow(0 0 8px rgba(245, 200, 66, 0.6)); }
+.onboarding__logo-text { font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.onboarding__tagline { font-family: var(--font-display); font-size: 28px; text-align: center; }
+
+.onboarding__dots { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.onboarding__dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(107, 71, 220, 0.3); transition: all var(--transition-normal); }
+.onboarding__dot--active { background: var(--violet); width: 24px; border-radius: 4px; box-shadow: 0 0 8px var(--violet); }
+.onboarding__dot--done { background: var(--gold); box-shadow: 0 0 4px var(--gold); }
+
+.onboarding__reveal { display: flex; flex-direction: column; align-items: center; gap: var(--space-5); flex: 1; }
+.onboarding__sign-glyph { font-size: 96px; line-height: 1; filter: drop-shadow(0 0 24px currentColor); }
+.onboarding__reveal-name { font-size: 42px; text-align: center; }
+.onboarding__sign-details { width: 100%; padding: var(--space-4) var(--space-5); }
+.onboarding__sign-row { display: flex; justify-content: space-around; }
+.onboarding__sign-fact { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.onboarding__sign-fact-label { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--muted); }
+.onboarding__sign-fact-value { font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+
+/* ── Home ── */
+.home__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-8) var(--space-6) var(--space-4);
+  position: sticky;
+  top: 0;
+  background: linear-gradient(to bottom, rgba(6,9,19,0.95) 80%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 10;
+}
+
+.home__sign-badge {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(107,71,220,0.3), rgba(26,36,86,0.8));
+  border: 1px solid rgba(107, 71, 220, 0.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; box-shadow: 0 0 16px rgba(107, 71, 220, 0.3);
+}
+
+.home__date-strip { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-6) var(--space-4); }
+.home__content { display: flex; flex-direction: column; gap: var(--space-5); padding: 0 var(--space-5) var(--space-8); }
+.home__actions { display: flex; flex-direction: column; gap: var(--space-3); }
+.home__checkin-btn--done { color: var(--success) !important; border-color: rgba(74, 222, 128, 0.3) !important; }
+
+.home__streak-section { display: flex; flex-direction: column; gap: var(--space-5); }
+.home__streak-header { display: flex; align-items: center; justify-content: space-between; }
+.home__streak-title { font-size: 16px; font-weight: 700; }
+.home__streak-milestones { padding-top: var(--space-3); border-top: 1px solid rgba(107, 71, 220, 0.15); }
+
+.home__compat-cta { display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all var(--transition-normal); padding: var(--space-5); }
+.home__compat-cta:hover { border-color: rgba(107, 71, 220, 0.6); box-shadow: var(--shadow-glow-violet); transform: translateY(-2px); }
+.home__compat-cta-content { display: flex; align-items: center; gap: var(--space-4); }
+.home__compat-icon { font-size: 28px; }
+.home__compat-title { font-size: 15px; font-weight: 600; }
+
+/* ── CosmicCard ── */
+.cosmic-card {
+  background: linear-gradient(145deg, rgba(26, 36, 86, 0.75), rgba(10, 14, 40, 0.85));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(107, 71, 220, 0.25);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255,255,255,0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-card__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-4); }
+.cosmic-card__sign-badge { display: flex; align-items: center; gap: var(--space-2); padding: 6px 12px; background: rgba(0, 0, 0, 0.3); border: 1px solid; border-radius: var(--radius-full); }
+.cosmic-card__sign-symbol { font-size: 16px; }
+.cosmic-card__sign-name { font-family: var(--font-display); font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.cosmic-card__planet { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+.cosmic-card__planet-dot { width: 6px; height: 6px; border-radius: 50%; }
+.cosmic-card__title { font-size: 20px; line-height: 1.3; margin-bottom: var(--space-4); }
+.cosmic-card__body { font-size: 15px; line-height: 1.75; color: rgba(238, 242, 255, 0.82); font-weight: 300; margin-bottom: var(--space-6); }
+.cosmic-card__name-prefix { font-weight: 500; color: var(--star-white); }
+.cosmic-card__footer { display: flex; align-items: flex-end; justify-content: space-between; padding-top: var(--space-4); border-top: 1px solid rgba(107, 71, 220, 0.2); }
+.cosmic-card__meta { display: flex; flex-direction: column; gap: var(--space-1); }
+.cosmic-card__mood { font-size: 13px; font-weight: 500; }
+.cosmic-card__lucky { display: flex; align-items: center; gap: var(--space-2); }
+.cosmic-card__lucky-num { font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+.cosmic-card__watermark { opacity: 0.5; }
+.cosmic-card__logo-text { font-family: var(--font-display); font-size: 10px; text-transform: uppercase; color: var(--muted); }
+
+/* ── Constellation Streak ── */
+.constellation-wrap { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); width: 100%; }
+.constellation-svg { width: 100%; max-width: 280px; height: auto; overflow: visible; }
+.star-lit polygon { filter: drop-shadow(0 0 4px rgba(245, 200, 66, 0.8)); }
+.streak-count { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.streak-count__number {
+  font-family: var(--font-display); font-size: 40px; font-weight: 700; line-height: 1;
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold), #FDE68A);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 12px rgba(245, 200, 66, 0.4));
+}
+.streak-count__label { font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--muted); }
+
+/* ── Compatibility ── */
+.compat-screen__header {
+  padding: var(--space-8) var(--space-6) var(--space-5);
+  position: sticky; top: 0;
+  background: linear-gradient(to bottom, rgba(6,9,19,0.95) 80%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 10;
+}
+.compat-screen__my-sign { display: flex; align-items: center; gap: var(--space-4); margin: 0 var(--space-5) var(--space-5); padding: var(--space-4) var(--space-5); }
+.compat-screen__my-sign-symbol { font-size: 36px; filter: drop-shadow(0 0 8px rgba(245, 200, 66, 0.5)); }
+
+.compat-screen__tabs { display: flex; margin: 0 var(--space-5) var(--space-5); background: rgba(11, 15, 36, 0.6); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 4px; }
+.compat-screen__tab {
+  flex: 1; padding: 10px var(--space-3); background: none; border: none; border-radius: calc(var(--radius-md) - 4px);
+  color: var(--muted); font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; transition: all var(--transition-normal);
+}
+.compat-screen__tab--active { background: linear-gradient(135deg, rgba(107, 71, 220, 0.4), rgba(107, 71, 220, 0.2)); color: var(--star-white); box-shadow: 0 2px 8px rgba(107, 71, 220, 0.3); }
+
+.compat-screen__form { padding: 0 var(--space-5) var(--space-8); }
+.compat-screen__share-panel { margin: 0 var(--space-5) var(--space-8); display: flex; flex-direction: column; align-items: center; gap: var(--space-4); text-align: center; }
+.compat-screen__share-icon { font-size: 40px; }
+.compat-screen__link-box { background: rgba(0, 0, 0, 0.4); border: 1px dashed rgba(107, 71, 220, 0.4); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); width: 100%; }
+.compat-screen__link-text { font-size: 12px; color: var(--violet-light); font-family: monospace; word-break: break-all; }
+.compat-screen__share-how { padding: var(--space-3); background: rgba(107, 71, 220, 0.08); border-radius: var(--radius-md); border: 1px solid rgba(107, 71, 220, 0.2); width: 100%; }
+
+.compat-screen__result { padding: 0 var(--space-5) var(--space-8); display: flex; flex-direction: column; gap: var(--space-5); }
+.compat-screen__result-actions { display: flex; flex-direction: column; gap: var(--space-3); }
+.compat-screen__viral-nudge { padding: var(--space-4) var(--space-5); border-color: rgba(245, 200, 66, 0.25); background: rgba(245, 200, 66, 0.06); }
+
+/* ── CompatibilityCard ── */
+.compat-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(17, 24, 54, 0.95), rgba(6, 9, 19, 0.98));
+  border: 1px solid rgba(107, 71, 220, 0.35); border-radius: var(--radius-xl);
+  padding: var(--space-6); overflow: hidden; box-shadow: var(--shadow-card);
+}
+.compat-card__band { position: absolute; top: 0; left: 0; right: 0; height: 80px; pointer-events: none; }
+.compat-card__signs { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+.compat-card__sign { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); flex: 1; }
+.compat-card__sign-symbol { font-size: 32px; filter: drop-shadow(0 0 8px rgba(255,255,255,0.3)); }
+.compat-card__sign-name { font-family: var(--font-display); font-size: 11px; text-transform: uppercase; color: var(--muted-light); }
+.compat-card__person-name { font-size: 12px; font-weight: 500; max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.compat-card__ring-wrap { flex-shrink: 0; width: 90px; height: 90px; }
+.compat-card__ring-svg { width: 100%; height: 100%; }
+.compat-card__label { font-family: var(--font-display); font-size: 18px; font-weight: 700; text-align: center; margin-bottom: var(--space-3); filter: drop-shadow(0 0 12px currentColor); }
+.compat-card__elements { display: flex; justify-content: center; margin-bottom: var(--space-4); }
+.compat-card__description { font-size: 14px; line-height: 1.7; color: rgba(238, 242, 255, 0.75); text-align: center; font-style: italic; margin-bottom: var(--space-5); }
+.compat-card__footer { display: flex; align-items: center; justify-content: space-between; padding-top: var(--space-4); border-top: 1px solid rgba(107, 71, 220, 0.2); }
+.compat-card__watermark { font-family: var(--font-display); font-size: 10px; text-transform: uppercase; color: var(--muted); }
+.compat-card__tagline { font-size: 10px; color: var(--violet-light); opacity: 0.7; }
+
+/* ── Paywall ── */
+.paywall__header {
+  padding: var(--space-8) var(--space-6) var(--space-5);
+  position: sticky; top: 0;
+  background: linear-gradient(to bottom, rgba(6,9,19,0.95) 80%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 10;
+}
+.paywall__content { display: flex; flex-direction: column; gap: var(--space-5); padding: 0 var(--space-5) var(--space-10); }
+
+.paywall__context { display: flex; flex-direction: column; gap: var(--space-3); }
+.paywall__context-header { display: flex; align-items: flex-start; gap: var(--space-3); }
+.paywall__context-sign { font-size: 32px; }
+.paywall__context-title { font-size: 14px; font-weight: 600; color: var(--star-white); line-height: 1.4; margin-top: 2px; }
+.paywall__context-snippet { line-height: 1.65; font-size: 13px; }
+
+.paywall__availability { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: rgba(74, 222, 128, 0.07); border: 1px solid rgba(74, 222, 128, 0.2); border-radius: var(--radius-md); }
+.paywall__availability-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 6px var(--success); animation: pulse-gold 1.5s ease-in-out infinite; }
+
+.paywall__plans { display: flex; flex-direction: column; gap: var(--space-3); }
+.paywall__plan { position: relative; background: rgba(11, 15, 36, 0.7); border: 1.5px solid rgba(107, 71, 220, 0.2); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); cursor: pointer; transition: all var(--transition-normal); }
+.paywall__plan:hover { border-color: rgba(107, 71, 220, 0.5); }
+.paywall__plan--selected { border-color: var(--violet); background: rgba(107, 71, 220, 0.12); box-shadow: 0 0 20px rgba(107, 71, 220, 0.2); }
+.paywall__plan--popular { border-color: rgba(245, 200, 66, 0.4); }
+.paywall__plan--popular.paywall__plan--selected { border-color: var(--gold); background: rgba(245, 200, 66, 0.1); box-shadow: 0 0 20px rgba(245, 200, 66, 0.2); }
+
+.paywall__plan-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--gold-soft), var(--gold)); color: var(--deep-navy); font-size: 10px; font-weight: 700; padding: 3px 12px; border-radius: var(--radius-full); }
+.paywall__plan-top { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-2); }
+.paywall__plan-radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(107, 71, 220, 0.4); display: flex; align-items: center; justify-content: center; }
+.paywall__plan--selected .paywall__plan-radio { border-color: var(--violet); }
+.paywall__plan--popular.paywall__plan--selected .paywall__plan-radio { border-color: var(--gold); }
+.paywall__plan-radio-dot { width: 10px; height: 10px; border-radius: 50%; background: transparent; }
+.paywall__plan-radio-dot--on { background: var(--violet); }
+.paywall__plan--popular.paywall__plan--selected .paywall__plan-radio-dot--on { background: var(--gold); }
+.paywall__plan-info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.paywall__plan-label { font-size: 15px; font-weight: 600; color: var(--star-white); }
+.paywall__plan-price { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--gold); }
+.paywall__plan-desc { padding-left: 32px; line-height: 1.6; font-size: 13px; }
+
+.paywall__reward-notice { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-4); background: rgba(245, 200, 66, 0.08); border: 1px solid rgba(245, 200, 66, 0.25); border-radius: var(--radius-md); }
+
+.paywall__plus { display: flex; flex-direction: column; gap: var(--space-4); border-color: rgba(107, 71, 220, 0.4); position: relative; overflow: hidden; }
+.paywall__plus-title { font-size: 20px; font-weight: 700; }
+.paywall__plus-price { display: flex; flex-direction: column; align-items: flex-end; }
+.paywall__plus-amount { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--violet-light); }
+.paywall__plus-features { display: flex; flex-direction: column; gap: var(--space-3); }
+.paywall__plus-feature { display: flex; align-items: center; gap: var(--space-3); }
+.paywall__plus-feature-icon { font-size: 16px; width: 24px; }
+
+.paywall__payment { display: flex; flex-direction: column; gap: var(--space-4); padding: 0 var(--space-5) var(--space-10); }
+.paywall__card-input { font-family: monospace !important; letter-spacing: 0.08em; }
+.paywall__payment-row { display: flex; gap: var(--space-4); }
+.paywall__payment-trust { text-align: center; }
+
+.paywall__confirm { display: flex; flex-direction: column; align-items: center; gap: var(--space-5); padding: var(--space-8) var(--space-5) var(--space-10); }
+.paywall__confirm-icon { font-size: 64px; filter: drop-shadow(0 0 20px rgba(107, 71, 220, 0.6)); }
+.paywall__confirm-card { width: 100%; display: flex; flex-direction: column; gap: var(--space-3); }
+.paywall__confirm-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--space-3); border-bottom: 1px solid rgba(107, 71, 220, 0.15); }
+.paywall__confirm-row:last-child { border-bottom: none; }
+.paywall__confirm-waiting { display: flex; align-items: center; gap: var(--space-3); }
+.paywall__confirm-pulse { width: 12px; height: 12px; border-radius: 50%; background: var(--violet); animation: pulse-glow 1.5s ease-in-out infinite; }
+.paywall__confirm-upsell { width: 100%; border-color: rgba(107, 71, 220, 0.3); }
+
+/* ── Modals & Overlays ── */
+.paywall__plus-overlay { position: fixed; inset: 0; background: rgba(6, 9, 19, 0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: flex-end; justify-content: center; z-index: 200; animation: fade-in 0.3s ease; }
+.paywall__plus-modal { width: 100%; max-width: var(--max-width); display: flex; flex-direction: column; gap: var(--space-4); border-radius: var(--radius-xl) var(--radius-xl) 0 0; padding: var(--space-8) var(--space-6) var(--space-10); animation: slide-up 0.35s ease forwards; }
+.paywall__plus-modal-title { font-size: 26px; font-weight: 700; text-align: center; }
+.paywall__plus-success { display: flex; flex-direction: column; gap: var(--space-5); align-items: center; }
+
+.milestone-overlay { position: fixed; inset: 0; background: rgba(6, 9, 19, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: var(--space-6); z-index: 200; animation: fade-in 0.3s ease; }
+.milestone-modal { width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center; gap: var(--space-4); text-align: center; }
+.milestone-modal__stars { font-size: 32px; animation: pulse-gold 2s ease-in-out infinite; }
+.milestone-modal__title { font-size: 32px; font-weight: 700; }
+.milestone-modal__subtitle { margin-top: -var(--space-2); }
+.milestone-modal__reward { display: flex; align-items: center; gap: var(--space-3); background: rgba(245, 200, 66, 0.1); border: 1px solid rgba(245, 200, 66, 0.3); border-radius: var(--radius-md); padding: var(--space-4); width: 100%; }
+.milestone-modal__reward-icon { font-size: 24px; }
+.milestone-modal__reward-text { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--gold); text-align: left; }
+.milestone-modal__actions { display: flex; flex-direction: column; gap: var(--space-3); width: 100%; margin-top: var(--space-2); }
+
+.invite-banner { animation: slide-up 0.5s ease forwards; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--indigo-mid); border-radius: 4px; }
+
+/* ── Utility ── */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
+
+  </style>
+</head>
+
+<body>
+  <!-- Background Canvas for Stars -->
+  <canvas id="starfield" class="star-field-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Responsive Container -->
+  <div class="app-shell">
+
+    <!-- Dynamic Content Target -->
+    <main id="app-content" class="app-main"></main>
+
+    <!-- Bottom Navigation (Hidden during Onboarding) -->
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Main navigation" style="display: none;">
+      <button id="nav-home" class="bottom-nav__item bottom-nav__item--active" onclick="switchView('home')">
+        <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        <span class="bottom-nav__label">Today</span>
+        <span class="bottom-nav__dot" aria-hidden="true"></span>
+      </button>
+
+      <button id="nav-compat" class="bottom-nav__item" onclick="switchView('compat')">
+        <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+        </svg>
+        <span class="bottom-nav__label">Compatibility</span>
+        <span class="bottom-nav__dot" aria-hidden="true" style="display: none;"></span>
+      </button>
+
+      <button id="nav-pay" class="bottom-nav__item" onclick="switchView('pay')">
+        <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        <span class="bottom-nav__label">Consult</span>
+        <span class="bottom-nav__dot" aria-hidden="true" style="display: none;"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Cosmic Plus Modal Sheet -->
+  <div id="plus-modal" class="paywall__plus-overlay" style="display: none;" onclick="closePlusModal()">
+    <div class="paywall__plus-modal glass-card" onclick="event.stopPropagation()">
+      <div id="plus-modal-content">
+        <div class="paywall__plus-modal-title text-display gradient-text-violet">✦ Cosmic Plus</div>
+        <p class="text-muted text-sm text-center">₹149 / month · Cancel anytime</p>
+
+        <div class="paywall__plus-features mt-4">
+          <div class="paywall__plus-feature">
+            <span class="paywall__plus-feature-icon">🚫</span>
+            <span class="text-sm">Ad-free daily readings</span>
+          </div>
+          <div class="paywall__plus-feature">
+            <span class="paywall__plus-feature-icon">📊</span>
+            <span class="text-sm">Advanced natal chart with house positions</span>
+          </div>
+          <div class="paywall__plus-feature">
+            <span class="paywall__plus-feature-icon">⚡</span>
+            <span class="text-sm">Priority astrologer queue — no wait time</span>
+          </div>
+          <div class="paywall__plus-feature">
+            <span class="paywall__plus-feature-icon">🗂️</span>
+            <span class="text-sm">Full reading history, saved & searchable</span>
+          </div>
+          <div class="paywall__plus-feature">
+            <span class="paywall__plus-feature-icon">🔔</span>
+            <span class="text-sm">Custom transit alerts for your chart</span>
+          </div>
+          <div class="paywall__plus-feature">
+            <span class="paywall__plus-feature-icon">💎</span>
+            <span class="text-sm">One free 5-min consult per month</span>
+          </div>
+        </div>
+
+        <button id="plus-subscribe" class="btn btn--primary btn--full mt-6" onclick="subscribeCosmicPlus()">
+          Subscribe — ₹149/month
+        </button>
+        <button id="plus-close" class="btn btn--ghost btn--full mt-2" onclick="closePlusModal()">
+          Maybe later
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Milestone Reward Modal -->
+  <div id="milestone-modal" class="milestone-overlay" style="display: none;" onclick="closeMilestoneModal()">
+    <div class="milestone-modal glass-card animate-scale-in" onclick="event.stopPropagation()">
+      <div class="milestone-modal__stars" aria-hidden="true">⭐✨⭐</div>
+      <h2 id="milestone-title" class="milestone-modal__title text-display gradient-text-gold">7-Day Streak!</h2>
+      <p class="milestone-modal__subtitle text-muted text-sm">You've reached a cosmic milestone</p>
+      <div class="milestone-modal__reward">
+        <span class="milestone-modal__reward-icon">🎁</span>
+        <p id="milestone-reward-text" class="milestone-modal__reward-text">Free 5-minute astrologer call</p>
+      </div>
+      <p class="text-xs text-muted text-center">Claim your reward in the Consult section</p>
+      <div class="milestone-modal__actions">
+        <button id="milestone-claim" class="btn btn--gold btn--full" onclick="claimMilestoneReward()">
+          Claim reward →
+        </button>
+        <button id="milestone-close" class="btn btn--ghost btn--full" onclick="closeMilestoneModal()">
+          Keep going
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core JavaScript -->
+  <script>
+/* ─────────────────────────────────────────────────────────────────────────────
+   ASTROLIVE DAILY — Client-Side Application Core
+   ───────────────────────────────────────────────────────────────────────────── */
+
+// ── State Declaration ──
+const state = {
+  user: null,             // { name, dob, tob, pob, signName }
+  view: 'home',           // 'home' | 'compat' | 'pay'
+  streak: { count: 0, lastCheckin: null },
+  checkedInToday: false,
+  invite: null,           // { sign, name } (loaded from URL param)
+  compatResult: null,     // { friendName, friendSign, percentage, details }
+  compatTab: 'enter',     // 'enter' | 'share'
+  selectedPlan: 'explain',// 'quick' | 'explain' | 'deep'
+  paywallStep: 'choose',  // 'choose' | 'pay' | 'confirm'
+  cardNum: '',
+  cardName: '',
+  hasPlus: false,
+};
+
+// ── Zodiac Data & Formulas ──
+const ZODIAC_SIGNS = [
+  { name: 'Aries',       symbol: '♈', element: 'Fire',  ruling: 'Mars',    dates: 'Mar 21 – Apr 19', color: '#FF6B6B' },
+  { name: 'Taurus',      symbol: '♉', element: 'Earth', ruling: 'Venus',   dates: 'Apr 20 – May 20', color: '#68B984' },
+  { name: 'Gemini',      symbol: '♊', element: 'Air',   ruling: 'Mercury', dates: 'May 21 – Jun 20', color: '#F7DC6F' },
+  { name: 'Cancer',      symbol: '♋', element: 'Water', ruling: 'Moon',    dates: 'Jun 21 – Jul 22', color: '#AED6F1' },
+  { name: 'Leo',         symbol: '♌', element: 'Fire',  ruling: 'Sun',     dates: 'Jul 23 – Aug 22', color: '#F39C12' },
+  { name: 'Virgo',       symbol: '♍', element: 'Earth', ruling: 'Mercury', dates: 'Aug 23 – Sep 22', color: '#A9CCE3' },
+  { name: 'Libra',       symbol: '♎', element: 'Air',   ruling: 'Venus',   dates: 'Sep 23 – Oct 22', color: '#D7BDE2' },
+  { name: 'Scorpio',     symbol: '♏', element: 'Water', ruling: 'Pluto',   dates: 'Oct 23 – Nov 21', color: '#922B21' },
+  { name: 'Sagittarius', symbol: '♐', element: 'Fire',  ruling: 'Jupiter', dates: 'Nov 22 – Dec 21', color: '#7DCEA0' },
+  { name: 'Capricorn',   symbol: '♑', element: 'Earth', ruling: 'Saturn',  dates: 'Dec 22 – Jan 19', color: '#808B96' },
+  { name: 'Aquarius',    symbol: '♒', element: 'Air',   ruling: 'Uranus',  dates: 'Jan 20 – Feb 18', color: '#5DADE2' },
+  { name: 'Pisces',      symbol: '♓', element: 'Water', ruling: 'Neptune', dates: 'Feb 19 – Mar 20', color: '#A569BD' },
+];
+
+const CARD_TEMPLATES = {
+  Aries: [
+    { category: 'Energy', title: 'Mars ignites your drive today', body: 'You\'ve been circling a decision for weeks. Today, Mars in your first house clears the fog — the answer you\'ve been overthinking is simpler than it looks. Take the first step before noon; momentum is easier to build before the afternoon\'s square with Saturn brings its usual hesitation.', planet: 'Mars', mood: '🔥 Energised', lucky: '9' },
+    { category: 'Love', title: 'An honest conversation unlocks something', body: 'Venus trines your natal Mars today, which tends to dissolve the defences you usually keep up. If there\'s something unsaid between you and someone close — a small grievance, an unspoken appreciation — this is a window to say it cleanly. It lands differently today than it would next week.', planet: 'Venus', mood: '💛 Open', lucky: '3' },
+    { category: 'Reflection', title: 'Rest before the sprint', body: 'Even fire signs need still water sometimes. The Moon in your twelfth house asks you to spend twenty minutes today doing absolutely nothing productive. Not meditating, not planning — just being. You\'ll be sharper for it tomorrow when the new Moon opens a fresh cycle.', planet: 'Moon', mood: '🌙 Still', lucky: '7' }
+  ],
+  Taurus: [
+    { category: 'Abundance', title: 'Venus lights up your second house', body: 'Your ruling planet is unusually well-aspected today, sitting in an easy trine to Jupiter. This is a quiet-but-real window for financial intuition — not the time for grand moves, but for noticing which small money habit has been quietly costing you. Fix one small leak; it matters more than it looks.', planet: 'Venus', mood: '🌿 Grounded', lucky: '6' },
+    { category: 'Love', title: 'Comfort speaks louder than words today', body: 'You don\'t need a grand gesture. The Moon in your seventh house suggests that the person you care about needs to feel safe more than impressed. A meal cooked, a space tidied, showing up reliably — these register deeply today in a way that flowers wouldn\'t.', planet: 'Moon', mood: '🤎 Steady', lucky: '2' },
+    { category: 'Body', title: 'Your body is sending clear signals', body: 'The Moon in an earth sign today amplifies your physical intuition. The tension in your shoulders, the food craving you\'ve been ignoring, the sleep schedule that\'s been slipping — all of it is louder than usual. Listen to one of those signals and actually act on it today.', planet: 'Moon', mood: '🧘 Present', lucky: '8' }
+  ],
+  Gemini: [
+    { category: 'Mind', title: 'Mercury sharpens your tongue', body: 'Your mind is running at a higher clockspeed than usual today, which is saying something for a Gemini. The risk is that you send the message before you\'ve thought through how it lands. The opportunity is that you\'ll make connections others will miss entirely. Write first, send second.', planet: 'Mercury', mood: '⚡ Quick', lucky: '5' },
+    { category: 'Social', title: 'The unexpected conversation holds the gift', body: 'Jupiter expands your third house today, which governs casual contact and nearby connections. The coffee-shop overheard conversation, the reply to an old contact, the lunch with someone you keep rescheduling — one of these carries something valuable.', planet: 'Jupiter', mood: '💬 Curious', lucky: '3' },
+    { category: 'Clarity', title: 'Pick one thread and follow it', body: 'You have approximately twelve things competing for your attention. The Saturn square in your chart today is actually a favour — it\'s forcing you to choose. Pick the one thread that has the most consequence and follow it to completion before you open any new tabs.', planet: 'Saturn', mood: '🎯 Focused', lucky: '1' }
+  ],
+  Cancer: [
+    { category: 'Intuition', title: 'Your gut is navigating better than your logic', body: 'The Moon, your ruling planet, is sitting in a rare conjunction with Neptune today — this inflates your emotional antennae significantly. That vague feeling you\'ve had about a situation? It\'s more accurate than you\'re giving it credit for. Don\'t wait for evidence.', planet: 'Moon', mood: '🌊 Intuitive', lucky: '2' },
+    { category: 'Love', title: 'Receiving is the harder practice today', body: 'You are excellent at caring. You are, by Cancer\'s nature, sometimes less excellent at letting someone care for you in return. Venus trines your chart today and the invitation is to let someone do a kindness for you without immediately finding a way to reciprocate.', planet: 'Venus', mood: '🥺 Soft', lucky: '6' },
+    { category: 'Release', title: 'The old story is costing you current joy', body: 'Pluto\'s slow transit through your seventh house has been asking you, for a while now, to examine what you\'re protecting by holding on to an old wound. Today is a day for one honest question: does keeping this story serve you, or does it just feel safer than the uncertainty of letting it go?', planet: 'Pluto', mood: '🌑 Honest', lucky: '9' }
+  ],
+  Leo: [
+    { category: 'Visibility', title: 'This is the day to be seen', body: 'The Sun sits in a powerful trine with your natal chart today, Leo. The spotlight isn\'t just available — it\'s actively looking for you. The post you\'ve been drafting, the meeting you\'ve been nervous to request, the conversation where you finally say what you actually think: today, your presence lands with unusual weight.', planet: 'Sun', mood: '☀️ Radiant', lucky: '1' },
+    { category: 'Love', title: 'Let someone admire you back', body: 'You give so much love so readily. The balance today is to pause long enough to notice when you\'re being loved in return. Mars in your fifth house makes this a charged day for romance — but only if you slow down enough to actually receive rather than perform.', planet: 'Mars', mood: '💛 Warm', lucky: '5' },
+    { category: 'Humility', title: 'The quiet work matters as much as the loud', body: 'Saturn in your sixth house is teaching you, slowly, that some of your most important contributions happen when no one is watching. The prep, the editing, the unglamorous follow-through — these are not beneath you. They are, today, the actual work.', planet: 'Saturn', mood: '🌘 Grounded', lucky: '8' }
+  ],
+  Virgo: [
+    { category: 'Precision', title: 'The detail you almost skipped is the whole thing', body: 'Mercury, your ruling planet, is razor-sharp today in an trine that suits your analytical mind perfectly. The thing you noticed and were about to let slide — a number that doesn\'t add up, a sentence that means two things — your instinct to double-check is correct. It matters.', planet: 'Mercury', mood: '🔍 Precise', lucky: '6' },
+    { category: 'Health', title: 'One small habit creates the shift', body: 'The Moon in your sixth house today governs routine and the body. You don\'t need an overhaul — you need one small, specific change to one small, specific habit. Identify the one that, if consistent, would change everything else downstream.', planet: 'Moon', mood: '🌿 Tending', lucky: '2' },
+    { category: 'Ease', title: 'Good enough actually is good enough today', body: 'The Sun in opposition to your sign asks you to practice the single hardest thing for Virgo: stopping before something is perfect. Today, \'good enough\' is not failure. One completed, imperfect thing is worth more than three excellent things still in progress. Ship it.', planet: 'Sun', mood: '😮‍💨 Releasing', lucky: '9' }
+  ],
+  Libra: [
+    { category: 'Harmony', title: 'Choose rather than balance', body: 'Venus in a tense square with Saturn today is creating pressure in a situation where you\'ve been trying to keep everyone comfortable. The tension is a signal: this particular thing cannot be balanced further. One of the options before you is the right one.', planet: 'Venus', mood: '⚖️ Decisive', lucky: '7' },
+    { category: 'Love', title: 'The right connection doesn\'t require negotiation', body: 'Mars in your seventh house is highlighting a truth about a key relationship: the amount of mental energy you spend calibrating what to say and how to say it. The right dynamic doesn\'t require this much management. Sit with that observation.', planet: 'Mars', mood: '💭 Clear-eyed', lucky: '4' },
+    { category: 'Voice', title: 'Your opinion is not an imposition', body: 'Mercury sharpens your third house today. The thing you want to say but aren\'t sure is welcome — it is. Say it. Libra\'s compulsive politeness sometimes withholds the exact insight a conversation needs. Your perspective is not a burden.', planet: 'Mercury', mood: '✨ Confident', lucky: '1' }
+  ],
+  Scorpio: [
+    { category: 'Power', title: 'The stillness is part of the strategy', body: 'Pluto, your modern ruler, is exact-trining your chart today — a rare configuration that amplifies your capacity to sit with complexity and wait. While everyone else reacts, your power move is restraint. The situation resolving in your favour has already begun. You don\'t need to force it.', planet: 'Pluto', mood: '🦂 Magnetic', lucky: '8' },
+    { category: 'Love', title: 'Vulnerability is not weakness — it\'s currency', body: 'Venus in your eighth house today softens Scorpio\'s usual armour slightly. Someone close to you is hoping you\'ll let them in further than you usually do. Try, instead, one real disclosure. Something true. The intimacy it creates is worth the risk.', planet: 'Venus', mood: '🌹 Brave', lucky: '3' },
+    { category: 'Release', title: 'What are you keeping that\'s keeping you?', body: 'Saturn in opposition asks Scorpio a harder-than-usual question today: is the secret, the grudge, or the old wound you\'re holding on to actually protecting you — or is it become the cage you live in? You don\'t have to answer publicly. Just answer honestly to yourself.', planet: 'Saturn', mood: '🌑 Still', lucky: '5' }
+  ],
+  Sagittarius: [
+    { category: 'Expansion', title: 'The world is bigger than the problem feels', body: 'Jupiter, your ruling planet, is in an exact sextile with Mercury today — this is your mind working at its most expansive and optimistic. The issue that\'s felt like a wall? Pull back to the zoomed-out view. It\'s a speed bump. There is more road ahead than behind.', planet: 'Jupiter', mood: '🏹 Free', lucky: '9' },
+    { category: 'Adventure', title: 'Take the slightly longer route', body: 'The Moon in your ninth house is nudging you toward experience over efficiency today. Take the scenic way. Eat somewhere you\'ve never tried. Start the book you keep meaning to start. Sagittarius energy is refuelled by novelty in the ordinary details of your day.', planet: 'Moon', mood: '🌍 Wandering', lucky: '3' },
+    { category: 'Commitment', title: 'One thing, all the way through', body: 'The Saturn square that\'s been nagging your chart is asking the question Sagittarius resists most: will you finish this one? The project, the relationship, the goal — the exit you keep one eye on. Today, choose to stay. Not forever, just today.', planet: 'Saturn', mood: '🎯 Present', lucky: '1' }
+  ],
+  Capricorn: [
+    { category: 'Achievement', title: 'The long game is paying off today', body: 'Saturn, your ruling planet, sits in an unusually supportive trine today — and this is Saturn rewarding patience rather than punishing delay. Something you started building months or years ago is arriving at a visible result. Notice it and celebrate this milestone.', planet: 'Saturn', mood: '🏔️ Arriving', lucky: '8' },
+    { category: 'Love', title: 'People want access, not admiration', body: 'Venus trines your fifth house and the invitation is uncomfortable for Capricorn: let someone see the version of you that doesn\'t have it together. The competence you project is impressive. The realness underneath it is what creates actual intimacy.', planet: 'Venus', mood: '🤍 Open', lucky: '2' },
+    { category: 'Legacy', title: 'What are you building this for?', body: 'The North Node in your tenth house today creates a reflective quality. The external marker of success you\'re working toward — does it still mean what you originally intended it to mean? This isn\'t doubt; it\'s discernment. The answer might redirect or strengthen you.', planet: 'North Node', mood: '♑ Purposeful', lucky: '6' }
+  ],
+  Aquarius: [
+    { category: 'Vision', title: 'You\'re solving a problem people haven\'t named yet', body: 'Uranus, your ruling planet, is in a productive trine with Mercury today — the configuration that fires Aquarian foresight at its clearest. That \'strange idea\' you had last week about a system, a process, or a future scenario? It\'s less strange than it seemed.', planet: 'Uranus', mood: '⚡ Ahead', lucky: '11' },
+    { category: 'Love', title: 'The individual matters as much as the ideal', body: 'You love humanity easily and specific humans with more complexity. Venus in your seventh house today is drawing your attention back to the particular person in front of you. Not the relationship as a concept, but the actual human with their actual needs.', planet: 'Venus', mood: '💛 Present', lucky: '7' },
+    { category: 'Grounding', title: 'The future can wait one hour', body: 'Saturn in your sign is asking you to inhabit this exact moment for an unusual stretch of time. You spend so much of your attention in what\'s coming. Today: one ordinary hour without optimising anything. Let it just be what it is.', planet: 'Saturn', mood: '🌿 Rooted', lucky: '3' }
+  ],
+  Pisces: [
+    { category: 'Intuition', title: 'The dream was a message — take notes', body: 'Neptune, your ruling planet, is conjunct the Moon in a deeply receptive configuration today. Your subconscious has been processing something important while you slept. If you remember a dream — even fragments — write it down. The symbolism is highly relevant.', planet: 'Neptune', mood: '🌊 Dreaming', lucky: '7' },
+    { category: 'Boundaries', title: 'Compassion includes saying no', body: 'The Mars square in your chart today is creating friction around a situation where you\'ve been absorbing someone else\'s emotional weight. Your empathy is real, but you cannot be someone else\'s emotional infrastructure. One gentle, clear boundary protects both of you.', planet: 'Mars', mood: '🛡️ Gentle Firm', lucky: '3' },
+    { category: 'Love', title: 'You are allowed to want what you want', body: 'Venus trines your natal chart in an unusually direct way today, which is the cosmos\' way of telling Pisces to stop qualifying its desires. You don\'t need to preface what you want with apologies. Just request the thing, plainly.', planet: 'Venus', mood: '💜 Worthy', lucky: '9' }
+  ]
+};
+
+const COMPAT_TABLE = {
+  Aries:       { Aries: 72, Taurus: 58, Gemini: 88, Cancer: 52, Leo: 94, Virgo: 51, Libra: 75, Scorpio: 64, Sagittarius: 96, Capricorn: 48, Aquarius: 80, Pisces: 61 },
+  Taurus:      { Aries: 58, Taurus: 82, Gemini: 55, Cancer: 90, Leo: 62, Virgo: 92, Libra: 64, Scorpio: 88, Sagittarius: 49, Capricorn: 95, Aquarius: 44, Pisces: 86 },
+  Gemini:      { Aries: 88, Taurus: 55, Gemini: 70, Cancer: 58, Leo: 84, Virgo: 66, Libra: 93, Scorpio: 57, Sagittarius: 79, Capricorn: 51, Aquarius: 90, Pisces: 60 },
+  Cancer:      { Aries: 52, Taurus: 90, Gemini: 58, Cancer: 78, Leo: 65, Virgo: 84, Libra: 56, Scorpio: 94, Sagittarius: 48, Capricorn: 82, Aquarius: 51, Pisces: 96 },
+  Leo:         { Aries: 94, Taurus: 62, Gemini: 84, Cancer: 65, Leo: 75, Virgo: 60, Libra: 88, Scorpio: 70, Sagittarius: 95, Capricorn: 55, Aquarius: 77, Pisces: 63 },
+  Virgo:       { Aries: 51, Taurus: 92, Gemini: 66, Cancer: 84, Leo: 60, Virgo: 73, Libra: 62, Scorpio: 88, Sagittarius: 52, Capricorn: 94, Aquarius: 58, Pisces: 80 },
+  Libra:       { Aries: 75, Taurus: 64, Gemini: 93, Cancer: 56, Leo: 88, Virgo: 62, Libra: 76, Scorpio: 60, Sagittarius: 84, Capricorn: 54, Aquarius: 91, Pisces: 68 },
+  Scorpio:     { Aries: 64, Taurus: 88, Gemini: 57, Cancer: 94, Leo: 70, Virgo: 88, Libra: 60, Scorpio: 80, Sagittarius: 62, Capricorn: 84, Aquarius: 55, Pisces: 95 },
+  Sagittarius: { Aries: 96, Taurus: 49, Gemini: 79, Cancer: 48, Leo: 95, Virgo: 52, Libra: 84, Scorpio: 62, Sagittarius: 71, Capricorn: 50, Aquarius: 86, Pisces: 60 },
+  Capricorn:   { Aries: 48, Taurus: 95, Gemini: 51, Cancer: 82, Leo: 55, Virgo: 94, Libra: 54, Scorpio: 84, Sagittarius: 50, Capricorn: 78, Aquarius: 60, Pisces: 84 },
+  Aquarius:    { Aries: 80, Taurus: 44, Gemini: 90, Cancer: 51, Leo: 77, Virgo: 58, Libra: 91, Scorpio: 55, Sagittarius: 86, Capricorn: 60, Aquarius: 74, Pisces: 70 },
+  Pisces:      { Aries: 61, Taurus: 86, Gemini: 60, Cancer: 96, Leo: 63, Virgo: 80, Libra: 68, Scorpio: 95, Sagittarius: 60, Capricorn: 84, Aquarius: 70, Pisces: 82 },
+};
+
+const COMPAT_DESCRIPTIONS = {
+  high: [
+    "You two move in the same rhythm — even your silences feel like a conversation. This is the kind of pairing that doesn't need to try hard to feel good.",
+    "There's a rare ease here. You understand each other's unspoken rules without anyone having to explain them. Growth comes naturally in this connection.",
+    "The planets are genuinely excited about this pairing. A magnetic pull exists that's hard to fake — lean into it."
+  ],
+  medium: [
+    "This is a pairing with real depth, but it asks both people to stretch. The friction is productive — it keeps things interesting if you're both willing.",
+    "You complement each other more than you mirror each other. Different enough to challenge, similar enough to feel safe. Worth investing in.",
+    "There's chemistry here and there are differences. The connection works best when neither person is trying to change the other."
+  ],
+  low: [
+    "The stars don't make this easy — but the most interesting connections often aren't the easy ones. This pairing requires intentionality to thrive.",
+    "There's real contrast here, which can become friction or fire depending on how you both navigate it. One honest conversation goes a long way.",
+    "Different rhythms, different defaults. Not impossible — but it needs patience and curiosity on both sides to build something real."
+  ]
+};
+
+// ── App Init ──
+window.addEventListener('DOMContentLoaded', () => {
+  initStarfield();
+  loadData();
+  parseInvite();
+  renderApp();
+});
+
+// ── Data Handling ──
+function loadData() {
+  try {
+    state.user = JSON.parse(localStorage.getItem('al_user'));
+    state.streak = JSON.parse(localStorage.getItem('al_streak')) || { count: 0, lastCheckin: null };
+    state.checkedInToday = (state.streak.lastCheckin === getTodayStr());
+    state.hasPlus = localStorage.getItem('al_plus') === 'true';
+  } catch {
+    state.user = null;
+  }
+}
+
+function saveData() {
+  localStorage.setItem('al_user', JSON.stringify(state.user));
+  localStorage.setItem('al_streak', JSON.stringify(state.streak));
+  localStorage.setItem('al_plus', state.hasPlus ? 'true' : 'false');
+}
+
+function parseInvite() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const raw = params.get('invite');
+    if (raw) {
+      state.invite = JSON.parse(atob(raw));
+      
+      // If user is already logged in, immediately trigger matching
+      if (state.user) {
+        calculateInviteMatch();
+      }
+    }
+  } catch (e) {
+    state.invite = null;
+  }
+}
+
+function calculateInviteMatch() {
+  if (!state.user || !state.invite) return;
+  const mySign = getZodiacSign(state.user.dob);
+  const friendSignName = state.invite.sign;
+  const friendSign = ZODIAC_SIGNS.find(z => z.name === friendSignName) || ZODIAC_SIGNS[0];
+  const compat = getCompatibility(mySign.name, friendSignName);
+
+  state.compatResult = {
+    friendSign,
+    friendName: state.invite.name,
+    percentage: compat.percentage,
+    elements: compat.elements,
+    description: compat.description,
+  };
+  state.view = 'compat';
+  
+  // Clear invite parameters from URL
+  window.history.replaceState({}, document.title, window.location.pathname);
+  state.invite = null;
+}
+
+// ── Starfield Animation Canvas ──
+function initStarfield() {
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+  let shooting = [];
+  let W = canvas.width = window.innerWidth;
+  let H = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    initStars();
+  });
+
+  function initStars() {
+    stars = [];
+    const count = Math.floor((W * H) / 4000);
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.4 + 0.3,
+        alpha: Math.random() * 0.7 + 0.2,
+        speed: Math.random() * 0.008 + 0.002,
+        phase: Math.random() * Math.PI * 2,
+      });
+    }
+  }
+
+  function spawnShooting() {
+    if (shooting.length < 2 && Math.random() < 0.004) {
+      shooting.push({
+        x: Math.random() * W * 0.7,
+        y: Math.random() * H * 0.4,
+        vx: 4 + Math.random() * 3,
+        vy: 1.5 + Math.random() * 1.5,
+        len: 80 + Math.random() * 60,
+        life: 1,
+      });
+    }
+  }
+
+  function draw(t) {
+    ctx.clearRect(0, 0, W, H);
+
+    // Subtle Nebula Background Gradients
+    const g1 = ctx.createRadialGradient(W * 0.2, H * 0.3, 0, W * 0.2, H * 0.3, W * 0.5);
+    g1.addColorStop(0, 'rgba(107,71,220,0.07)');
+    g1.addColorStop(1, 'transparent');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, W, H);
+
+    const g2 = ctx.createRadialGradient(W * 0.8, H * 0.7, 0, W * 0.8, H * 0.7, W * 0.4);
+    g2.addColorStop(0, 'rgba(232,97,140,0.05)');
+    g2.addColorStop(1, 'transparent');
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, W, H);
+
+    // Stars Twinkle
+    for (const s of stars) {
+      const a = s.alpha * (0.6 + 0.4 * Math.sin(t * s.speed + s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(238,242,255,${a})`;
+      ctx.fill();
+    }
+
+    // Shooting Stars
+    spawnShooting();
+    shooting = shooting.filter(s => s.life > 0);
+    for (const s of shooting) {
+      s.x += s.vx;
+      s.y += s.vy;
+      s.life -= 0.02;
+      
+      const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 10, s.y - s.vy * 10);
+      grad.addColorStop(0, `rgba(245,200,66,${s.life * 0.9})`);
+      grad.addColorStop(1, 'transparent');
+      
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(s.x - s.len * (s.vx / 5), s.y - s.len * (s.vy / 5));
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  initStars();
+  requestAnimationFrame(draw);
+}
+
+// ── Routing & Rendering ──
+function renderApp() {
+  const content = document.getElementById('app-content');
+  const nav = document.getElementById('bottom-nav');
+
+  if (!state.user) {
+    nav.style.display = 'none';
+    renderOnboarding(content);
+  } else {
+    nav.style.display = 'flex';
+    updateNavSelection();
+    if (state.view === 'home') renderHome(content);
+    else if (state.view === 'compat') renderCompat(content);
+    else if (state.view === 'pay') renderPaywall(content);
+  }
+}
+
+function switchView(viewName) {
+  state.view = viewName;
+  if (viewName !== 'compat') state.compatResult = null; // Clear active comparison when changing tab
+  renderApp();
+}
+
+function updateNavSelection() {
+  document.querySelectorAll('.bottom-nav__item').forEach(item => {
+    item.classList.remove('bottom-nav__item--active');
+    item.querySelector('.bottom-nav__dot').style.display = 'none';
+  });
+  const activeBtn = document.getElementById(`nav-${state.view}`);
+  if (activeBtn) {
+    activeBtn.classList.add('bottom-nav__item--active');
+    activeBtn.querySelector('.bottom-nav__dot').style.display = 'block';
+  }
+}
+
+// ── Onboarding Controller ──
+let onboardingStep = 0;
+const obForm = { name: '', dob: '', tob: '', pob: '' };
+
+function renderOnboarding(target) {
+  const stepsText = ['Who are you?', 'When were you born?', 'Your cosmic identity'];
+  
+  let stepHtml = '';
+  if (onboardingStep === 0) {
+    stepHtml = `
+      <div class="onboarding__form animate-slide-up">
+        <div class="form-group">
+          <label class="form-label" for="ob-name">Your name</label>
+          <input id="ob-name" class="form-input" type="text" placeholder="e.g. Priya Sharma" value="${obForm.name}" oninput="obForm.name = this.value; validateObNext(0)" autofocus />
+          <p class="form-hint">This is how your readings will be personalised.</p>
+        </div>
+        <button id="ob-btn-0" class="btn btn--primary btn--full mt-6" onclick="nextObStep(1)" ${!obForm.name.trim() ? 'disabled' : ''}>
+          Continue →
+        </button>
+        <p class="onboarding__privacy text-xs text-muted text-center mt-4">
+          Your data stays on this device. No account required.
+        </p>
+      </div>
+    `;
+  } else if (onboardingStep === 1) {
+    stepHtml = `
+      <div class="onboarding__form animate-slide-up">
+        <div class="form-group">
+          <label class="form-label" for="ob-dob">Date of birth</label>
+          <input id="ob-dob" class="form-input" type="date" value="${obForm.dob}" oninput="obForm.dob = this.value; validateObNext(1)" />
+        </div>
+        <div class="form-group mt-4">
+          <label class="form-label" for="ob-tob">Time of birth <span class="text-muted">(optional)</span></label>
+          <input id="ob-tob" class="form-input" type="time" value="${obForm.tob}" oninput="obForm.tob = this.value" />
+          <p class="form-hint">Used for house transits. Approximate is fine.</p>
+        </div>
+        <div class="form-group mt-4">
+          <label class="form-label" for="ob-pob">Place of birth <span class="text-muted">(optional)</span></label>
+          <input id="ob-pob" class="form-input" type="text" placeholder="e.g. Mumbai, India" value="${obForm.pob}" oninput="obForm.pob = this.value" />
+        </div>
+        <button id="ob-btn-1" class="btn btn--primary btn--full mt-6" onclick="nextObStep(2)" ${!obForm.dob ? 'disabled' : ''}>
+          Reveal my sign →
+        </button>
+      </div>
+    `;
+  } else if (onboardingStep === 2) {
+    const sign = getZodiacSign(obForm.dob);
+    stepHtml = `
+      <div class="onboarding__reveal">
+        <div class="onboarding__sign-glyph animate-float" style="color: ${sign.color}; text-shadow: 0 0 20px ${sign.color}60">
+          ${sign.symbol}
+        </div>
+        <div class="animate-slide-up delay-1 text-center">
+          <p class="onboarding__reveal-sub text-muted text-sm">${obForm.name.split(' ')[0]}, you are a</p>
+          <h2 class="onboarding__reveal-name text-display shimmer-text">${sign.name}</h2>
+          <p class="onboarding__reveal-dates text-muted text-sm">${sign.dates}</p>
+        </div>
+        <div class="onboarding__sign-details glass-card animate-slide-up delay-2">
+          <div class="onboarding__sign-row">
+            <div class="onboarding__sign-fact">
+              <span class="onboarding__sign-fact-label">Element</span>
+              <span class="onboarding__sign-fact-value">${sign.element}</span>
+            </div>
+            <div class="onboarding__sign-fact">
+              <span class="onboarding__sign-fact-label">Ruling Planet</span>
+              <span class="onboarding__sign-fact-value">${sign.ruling}</span>
+            </div>
+          </div>
+        </div>
+        <div class="onboarding__reveal-copy animate-slide-up delay-3 text-center">
+          <p class="text-sm text-muted">
+            Every morning, your cosmic card awaits. Check in daily to build your streak and unlock astrologer rewards.
+          </p>
+        </div>
+        <button class="btn btn--gold btn--full animate-slide-up delay-4" onclick="completeOnboarding()">
+          ✨ Begin my cosmic journey
+        </button>
+      </div>
+    `;
+  }
+
+  const inviteBanner = state.invite ? `
+    <div class="invite-banner animate-fade-in" style="margin-bottom: var(--space-4); background: rgba(245, 200, 66, 0.12); border: 1px solid rgba(245, 200, 66, 0.3); border-radius: 12px; padding: 10px 14px; text-align: center; font-size: 13px; color: var(--gold);">
+      👋 <strong>${state.invite.name}</strong> invited you to check compatibility!
+    </div>
+  ` : '';
+
+  target.innerHTML = `
+    <div class="onboarding screen screen--no-nav">
+      <div class="onboarding__header">
+        <div class="onboarding__logo">
+          <span class="onboarding__logo-star">⭐</span>
+          <span class="onboarding__logo-text text-display">AstroLive</span>
+        </div>
+        <h1 class="onboarding__tagline">Your cosmos, daily.</h1>
+        <div class="onboarding__dots">
+          ${stepsText.map((_, i) => `<span class="onboarding__dot ${i === onboardingStep ? 'onboarding__dot--active' : i < onboardingStep ? 'onboarding__dot--done' : ''}"></span>`).join('')}
+        </div>
+        <p class="onboarding__step-label text-muted text-sm">${stepsText[onboardingStep]}</p>
+      </div>
+      ${inviteBanner}
+      ${stepHtml}
+    </div>
+  `;
+}
+
+window.validateObNext = (step) => {
+  if (step === 0) {
+    const val = document.getElementById('ob-name').value.trim();
+    document.getElementById('ob-btn-0').disabled = !val;
+  } else if (step === 1) {
+    const val = document.getElementById('ob-dob').value;
+    document.getElementById('ob-btn-1').disabled = !val;
+  }
+};
+
+window.nextObStep = (s) => {
+  onboardingStep = s;
+  renderApp();
+};
+
+window.completeOnboarding = () => {
+  const sign = getZodiacSign(obForm.dob);
+  state.user = { ...obForm, signName: sign.name };
+  state.streak = { count: 1, lastCheckin: getTodayStr() };
+  state.checkedInToday = true;
+  saveData();
+  
+  if (state.invite) {
+    calculateInviteMatch();
+  } else {
+    state.view = 'home';
+    renderApp();
+  }
+};
+
+// ── Home Controller ──
+function renderHome(target) {
+  const sign = getZodiacSign(state.user.dob);
+  const card = getDailyCard(sign.name);
+  const greeting = getGreeting();
+  const todayFormatted = new Date().toLocaleDateString('en-IN', { weekday: 'long', month: 'long', day: 'numeric' });
+  const categoryColor = getCategoryColor(card.category);
+  const firstName = state.user.name.split(' ')[0];
+
+  target.innerHTML = `
+    <div class="home screen">
+      <header class="home__header animate-fade-in">
+        <div class="home__header-left">
+          <p class="home__greeting text-muted text-sm">${greeting}</p>
+          <h1 class="home__name text-display">${firstName}</h1>
+        </div>
+        <div class="home__sign-badge" title="${sign.name}">
+          <span class="home__sign-symbol">${sign.symbol}</span>
+        </div>
+      </header>
+
+      <div class="home__date-strip animate-slide-up delay-1">
+        <span class="home__date text-xs text-muted">${todayFormatted}</span>
+        <span class="badge badge--violet">Daily Reading</span>
+      </div>
+
+      <div class="home__content">
+        <!-- Daily Card -->
+        <article class="cosmic-card animate-slide-up delay-2">
+          <div class="cosmic-card__header">
+            <div class="cosmic-card__sign-badge" style="border-color: ${categoryColor}50">
+              <span class="cosmic-card__sign-symbol">${sign.symbol}</span>
+              <span class="cosmic-card__sign-name">${sign.name}</span>
+            </div>
+            <span class="cosmic-card__category badge" style="background: ${categoryColor}20; border-color: ${categoryColor}50; color: ${categoryColor}">
+              ${card.category}
+            </span>
+          </div>
+          <div class="cosmic-card__planet">
+            <span class="cosmic-card__planet-dot" style="background: ${categoryColor}; box-shadow: 0 0 6px ${categoryColor}"></span>
+            <span class="text-xs text-muted">${card.planet} is active in your chart</span>
+          </div>
+          <h2 class="cosmic-card__title text-display" style="color: ${categoryColor}">${card.title}</h2>
+          <p class="cosmic-card__body">
+            <span class="cosmic-card__name-prefix">${firstName}, </span>${card.body}
+          </p>
+          <div class="cosmic-card__footer">
+            <div class="cosmic-card__meta">
+              <span class="cosmic-card__mood">${card.mood}</span>
+              <span class="cosmic-card__lucky">
+                <span class="text-muted text-xs">Lucky number</span>
+                <span class="cosmic-card__lucky-num" style="color: ${categoryColor}">${card.lucky}</span>
+              </span>
+            </div>
+            <div class="cosmic-card__watermark">
+              <span class="cosmic-card__logo-text">⭐ AstroLive</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CTA Actions -->
+        <div class="home__actions animate-slide-up delay-3">
+          <button class="btn btn--primary btn--full" onclick="switchView('pay')">
+            🔮 Ask an astrologer to explain this
+          </button>
+          
+          <button class="btn btn--full home__checkin-btn ${state.checkedInToday ? 'btn--ghost home__checkin-btn--done' : 'btn--gold'}" 
+                  onclick="${!state.checkedInToday ? 'triggerCheckIn()' : ''}" 
+                  ${state.checkedInToday ? 'disabled' : ''}>
+            ${state.checkedInToday ? '✅ Checked in for today' : '⭐ Check in for today'}
+          </button>
+        </div>
+
+        <!-- Streak Constellation -->
+        <section class="home__streak-section glass-card animate-slide-up delay-4">
+          <div class="home__streak-header">
+            <h2 class="home__streak-title text-display text-gold">Your Streak</h2>
+            <span class="badge badge--gold">🔥 Keep it up</span>
+          </div>
+          
+          ${getConstellationSvg(state.streak.count)}
+
+          <div class="home__streak-milestones">
+            <p class="text-xs text-muted text-center">
+              Reach <strong class="text-gold">7 days</strong> to unlock a free 5-min astrologer call
+              · <strong class="text-gold">30 days</strong> for a full chart reading
+            </p>
+          </div>
+        </section>
+
+        <!-- Compatibility Teaser -->
+        <div class="home__compat-cta glass-card glass-card--violet animate-slide-up delay-5" onclick="switchView('compat')">
+          <div class="home__compat-cta-content">
+            <span class="home__compat-icon">💞</span>
+            <div>
+              <p class="home__compat-title text-display">Check compatibility</p>
+              <p class="text-xs text-muted mt-2">Find out how the stars connect you to someone you care about</p>
+            </div>
+          </div>
+          <span class="home__compat-arrow">→</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+window.triggerCheckIn = () => {
+  if (state.checkedInToday) return;
+  
+  const today = getTodayStr();
+  const yesterday = getOffsetDate(-1);
+  const isConsecutive = (state.streak.lastCheckin === yesterday);
+
+  state.streak = {
+    count: isConsecutive ? state.streak.count + 1 : 1,
+    lastCheckin: today,
+  };
+  state.checkedInToday = true;
+  saveData();
+  
+  renderApp();
+
+  // Trigger Milestone check
+  const ms = checkMilestones(state.streak.count);
+  if (ms) {
+    setTimeout(() => showMilestoneModal(ms), 400);
+  }
+};
+
+function checkMilestones(count) {
+  if (count === 7 || count === 30 || count === 100) return count;
+  return null;
+}
+
+// ── Constellation SVG Generation ──
+function getConstellationSvg(streakCount) {
+  const W = 280, H = 100;
+  const milestones = [1, 3, 7, 14, 30];
+  const positions = [
+    { x: 0.20, y: 0.25 },
+    { x: 0.48, y: 0.10 },
+    { x: 0.78, y: 0.28 },
+    { x: 0.62, y: 0.55 },
+    { x: 0.30, y: 0.72 },
+  ];
+  const lines = [[0, 1], [1, 2], [2, 3], [3, 4]];
+
+  const isLit = (idx) => streakCount >= milestones[idx];
+  const pos = (idx) => ({
+    cx: positions[idx].x * W,
+    cy: positions[idx].y * H,
+  });
+
+  const linesHtml = lines.map(([a, b]) => {
+    const pa = pos(a), pb = pos(b);
+    const lit = isLit(a) && isLit(b);
+    return `
+      <line x1="${pa.cx}" y1="${pa.cy}" x2="${pb.cx}" y2="${pb.cy}"
+            stroke="${lit ? 'rgba(245,200,66,0.5)' : 'rgba(107,71,220,0.18)'}"
+            stroke-width="${lit ? 1.5 : 1}"
+            stroke-dasharray="${lit ? 'none' : '4 4'}" />
+    `;
+  }).join('');
+
+  const starsHtml = milestones.map((ms, idx) => {
+    const { cx, cy } = pos(idx);
+    const lit = isLit(idx);
+    const isMilestone = ms === 7 || ms === 30;
+    const size = isMilestone ? 8 : 6;
+    
+    // Five-pointed star math
+    const points = [];
+    for (let i = 0; i < 5; i++) {
+      const outerAngle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+      const innerAngle = outerAngle + Math.PI / 5;
+      points.push(`${cx + Math.cos(outerAngle) * size},${cy + Math.sin(outerAngle) * size}`);
+      points.push(`${cx + Math.cos(innerAngle) * (size * 0.42)},${cy + Math.sin(innerAngle) * (size * 0.42)}`);
+    }
+
+    const glowRing = lit && isMilestone ? `
+      <circle cx="${cx}" cy="${cy}" r="${isMilestone ? 11 : 8}" fill="none" stroke="rgba(245,200,66,0.25)" stroke-width="6" />
+    ` : '';
+
+    return `
+      <g class="${lit ? 'star-lit' : 'star-dim'}">
+        ${glowRing}
+        <polygon points="${points.join(' ')}" 
+                 fill="${lit ? '#F5C842' : 'rgba(107,71,220,0.35)'}"
+                 stroke="${lit ? 'rgba(245,200,66,0.6)' : 'rgba(107,71,220,0.5)'}"
+                 stroke-width="0.5"
+                 style="${lit ? 'animation: twinkle 2.5s ease-in-out infinite' : ''}" />
+        <text x="${cx}" y="${cy + (isMilestone ? 18 : 16)}" text-anchor="middle" font-size="8"
+              fill="${lit ? 'rgba(245,200,66,0.9)' : 'rgba(107,71,220,0.4)'}" font-family="Inter, sans-serif" font-weight="600" letter-spacing="0.05em">
+          ${ms === 1 ? 'Day 1' : `${ms}d`}
+        </text>
+      </g>
+    `;
+  }).join('');
+
+  return `
+    <div class="constellation-wrap">
+      <svg viewBox="0 0 ${W} ${H}" class="constellation-svg">
+        ${linesHtml}
+        ${starsHtml}
+      </svg>
+      <div class="streak-count">
+        <span class="streak-count__number">${streakCount}</span>
+        <span class="streak-count__label">day streak</span>
+      </div>
+    </div>
+  `;
+}
+
+// ── Compatibility Controller ──
+function renderCompat(target) {
+  const mySign = getZodiacSign(state.user.dob);
+  
+  let formOrResult = '';
+  if (!state.compatResult) {
+    if (state.compatTab === 'enter') {
+      formOrResult = `
+        <div class="compat-screen__form animate-slide-up delay-2">
+          <div class="form-group">
+            <label class="form-label" for="friend-name">Friend's name <span class="text-muted">(optional)</span></label>
+            <input id="friend-name" class="form-input" type="text" placeholder="e.g. Rahul" value="${friendName}" oninput="friendName = this.value" />
+          </div>
+          <div class="form-group mt-4">
+            <label class="form-label" for="friend-dob">Friend's date of birth</label>
+            <input id="friend-dob" class="form-input" type="date" value="${friendDob}" oninput="friendDob = this.value; validateCompatCheck()" />
+          </div>
+          <button id="compat-check-btn" class="btn btn--primary btn--full mt-6" onclick="triggerCompatCheck()" ${!friendDob ? 'disabled' : ''}>
+            ✨ Check our compatibility
+          </button>
+        </div>
+      `;
+    } else {
+      const shareUrl = buildShareUrl(mySign.name, state.user.name);
+      formOrResult = `
+        <div class="compat-screen__share-panel glass-card animate-slide-up delay-2">
+          <div class="compat-screen__share-icon">🔗</div>
+          <h2 class="text-display text-lg text-center">Send link to your friend</h2>
+          <p class="text-sm text-muted text-center">
+            They'll enter their birth details and you'll both see the compatibility result. It's how they discover AstroLive.
+          </p>
+          <div class="compat-screen__link-box">
+            <span class="compat-screen__link-text">${shareUrl.slice(0, 42)}…</span>
+          </div>
+          <button class="btn btn--gold btn--full" onclick="copyInviteLink('${shareUrl}')">
+            📋 Copy invite link
+          </button>
+          <div class="compat-screen__share-how">
+            <p class="text-xs text-muted text-center">
+              Your friend opens the link → enters their birth date → you both see the reading.
+              <span class="text-violet"> No account needed.</span>
+            </p>
+          </div>
+        </div>
+      `;
+    }
+  } else {
+    // Result Card rendering
+    const r = state.compatResult;
+    const tierColor = r.percentage >= 80 ? '#F5C842' : r.percentage >= 60 ? '#8A6EF0' : '#E8618C';
+    const arc = (r.percentage / 100) * 251.2;
+
+    formOrResult = `
+      <div class="compat-screen__result animate-slide-up">
+        <div class="compat-card">
+          <div class="compat-card__band" style="background: linear-gradient(135deg, ${tierColor}30, transparent)"></div>
+          <div class="compat-card__signs">
+            <div class="compat-card__sign">
+              <span class="compat-card__sign-symbol">${mySign.symbol}</span>
+              <span class="compat-card__sign-name">${mySign.name}</span>
+              <span class="compat-card__person-name">${state.user.name.split(' ')[0]}</span>
+            </div>
+            <div class="compat-card__ring-wrap">
+              <svg viewBox="0 0 100 100" class="compat-card__ring-svg">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(107,71,220,0.2)" stroke-width="8" />
+                <circle cx="50" cy="50" r="40" fill="none" stroke="${tierColor}" stroke-width="8" stroke-linecap="round"
+                        stroke-dasharray="${arc} 251.2" transform="rotate(-90 50 50)" style="filter: drop-shadow(0 0 6px ${tierColor})" />
+                <text x="50" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="${tierColor}" font-family="Cinzel, serif">${r.percentage}</text>
+                <text x="50" y="58" text-anchor="middle" font-size="7" fill="rgba(238,242,255,0.6)" font-family="Inter, sans-serif">percent</text>
+              </svg>
+            </div>
+            <div class="compat-card__sign">
+              <span class="compat-card__sign-symbol">${r.friendSign.symbol}</span>
+              <span class="compat-card__sign-name">${r.friendSign.name}</span>
+              <span class="compat-card__person-name">${r.friendName}</span>
+            </div>
+          </div>
+          <div class="compat-card__label" style="color: ${tierColor}">${getCompatLabel(r.percentage)}</div>
+          <div class="compat-card__elements">
+            <span class="badge badge--violet">${r.elements}</span>
+          </div>
+          <p class="compat-card__description">${r.description}</p>
+          <div class="compat-card__footer">
+            <span class="compat-card__watermark">⭐ AstroLive Daily</span>
+            <span class="compat-card__tagline">astrolive.app</span>
+          </div>
+        </div>
+
+        <div class="compat-screen__result-actions">
+          <button class="btn btn--gold btn--full" onclick="shareCompatCard()">
+            📤 Share this result
+          </button>
+          <button class="btn btn--ghost btn--full" onclick="resetCompat()">
+            Check someone else
+          </button>
+        </div>
+
+        <div class="compat-screen__viral-nudge glass-card">
+          <p class="text-sm text-center">
+            <span class="text-gold">💡 </span>
+            Send the link to <strong>${r.friendName}</strong> — they can see this reading and enter their own details for a personalised chart.
+          </p>
+        </div>
+      </div>
+    `;
+  }
+
+  target.innerHTML = `
+    <div class="compat-screen screen">
+      <header class="compat-screen__header">
+        <h1 class="text-display text-2xl">Compatibility</h1>
+        <p class="text-muted text-sm mt-2">How do the stars see your connection?</p>
+      </header>
+
+      <div class="compat-screen__my-sign glass-card animate-slide-up delay-1">
+        <span class="compat-screen__my-sign-symbol">${mySign.symbol}</span>
+        <div>
+          <p class="text-xs text-muted">You are</p>
+          <p class="text-display text-lg text-gold">${mySign.name}</p>
+        </div>
+      </div>
+
+      ${!state.compatResult ? `
+        <div class="compat-screen__tabs animate-slide-up delay-1">
+          <button class="compat-screen__tab ${state.compatTab === 'enter' ? 'compat-screen__tab--active' : ''}" onclick="switchCompatTab('enter')">
+            Enter their details
+          </button>
+          <button class="compat-screen__tab ${state.compatTab === 'share' ? 'compat-screen__tab--active' : ''}" onclick="switchCompatTab('share')">
+            Share a link
+          </button>
+        </div>
+      ` : ''}
+
+      ${formOrResult}
+    </div>
+  `;
+}
+
+let friendName = '';
+let friendDob = '';
+
+window.validateCompatCheck = () => {
+  const dob = document.getElementById('friend-dob').value;
+  friendDob = dob;
+  document.getElementById('compat-check-btn').disabled = !dob;
+};
+
+window.switchCompatTab = (tabName) => {
+  state.compatTab = tabName;
+  renderApp();
+};
+
+window.triggerCompatCheck = () => {
+  if (!friendDob) return;
+  const mySign = getZodiacSign(state.user.dob);
+  const fSign = getZodiacSign(friendDob);
+  const compat = getCompatibility(mySign.name, fSign.name);
+
+  state.compatResult = {
+    friendSign: fSign,
+    friendName: friendName || 'Rahul',
+    percentage: compat.percentage,
+    elements: compat.elements,
+    description: compat.description,
+  };
+  renderApp();
+};
+
+window.resetCompat = () => {
+  state.compatResult = null;
+  friendName = '';
+  friendDob = '';
+  renderApp();
+};
+
+window.copyInviteLink = (link) => {
+  navigator.clipboard.writeText(link).then(() => {
+    alert("📋 Shareable invite link copied to clipboard!");
+  }).catch(() => {
+    // Failback input copy
+    const inp = document.createElement('input');
+    inp.value = link;
+    document.body.appendChild(inp);
+    inp.select();
+    document.execCommand('copy');
+    document.body.removeChild(inp);
+    alert("📋 Shareable invite link copied to clipboard!");
+  });
+};
+
+window.shareCompatCard = () => {
+  const link = buildShareUrl(getZodiacSign(state.user.dob).name, state.user.name);
+  navigator.clipboard.writeText(link).then(() => {
+    alert("📤 Compatibility link copied to share with your partner/friend!");
+  });
+};
+
+function getCompatLabel(pct) {
+  if (pct >= 90) return 'Cosmic Soulmates';
+  if (pct >= 80) return 'Deeply Connected';
+  if (pct >= 70) return 'Strong Harmony';
+  if (pct >= 60) return 'Good Potential';
+  if (pct >= 50) return 'Worth Exploring';
+  return 'Beautifully Complex';
+}
+
+// ── Paywall Controller ──
+function renderPaywall(target) {
+  const sign = getZodiacSign(state.user.dob);
+  const card = getDailyCard(sign.name);
+  
+  if (state.paywallStep === 'choose') {
+    target.innerHTML = `
+      <div class="paywall screen">
+        <header class="paywall__header">
+          <h1 class="text-display text-2xl">Consult an Astrologer</h1>
+          <p class="text-muted text-sm mt-2">Get a real astrologer to explain your reading — live, in minutes.</p>
+        </header>
+
+        <div class="paywall__content animate-fade-in">
+          <!-- Context Reading -->
+          <div class="paywall__context glass-card glass-card--gold">
+            <div class="paywall__context-header">
+              <span class="paywall__context-sign">${sign.symbol}</span>
+              <div>
+                <p class="text-xs text-muted">Today's reading for ${sign.name}</p>
+                <p class="paywall__context-title text-display">${card.title}</p>
+              </div>
+            </div>
+            <p class="paywall__context-snippet text-sm text-muted">
+              ${card.body.slice(0, 110)}… <span class="text-violet">Ask an astrologer to unpack this.</span>
+            </p>
+          </div>
+
+          <!-- Availability -->
+          <div class="paywall__availability animate-slide-up delay-1">
+            <span class="paywall__availability-dot"></span>
+            <span class="text-sm">
+              <strong class="text-success">3 astrologers online now</strong>
+              <span class="text-muted"> · Avg. wait: 45 sec</span>
+            </span>
+          </div>
+
+          <!-- Micro consult products -->
+          <div class="paywall__plans animate-slide-up delay-2">
+            <!-- Plan 1 -->
+            <div class="paywall__plan ${state.selectedPlan === 'quick' ? 'paywall__plan--selected' : ''}" onclick="selectPlan('quick')">
+              <div class="paywall__plan-top">
+                <div class="paywall__plan-radio">
+                  <div class="paywall__plan-radio-dot ${state.selectedPlan === 'quick' ? 'paywall__plan-radio-dot--on' : ''}"></div>
+                </div>
+                <div class="paywall__plan-info">
+                  <span class="paywall__plan-label">Quick Clarification</span>
+                  <span class="paywall__plan-duration text-muted text-xs">2 min live session</span>
+                </div>
+                <div class="paywall__plan-price">₹29</div>
+              </div>
+              <p class="paywall__plan-desc text-sm text-muted">One question, one clear answer from a live astrologer.</p>
+            </div>
+            
+            <!-- Plan 2 -->
+            <div class="paywall__plan paywall__plan--popular ${state.selectedPlan === 'explain' ? 'paywall__plan--selected' : ''}" onclick="selectPlan('explain')">
+              <div class="paywall__plan-badge">Most chosen</div>
+              <div class="paywall__plan-top">
+                <div class="paywall__plan-radio">
+                  <div class="paywall__plan-radio-dot ${state.selectedPlan === 'explain' ? 'paywall__plan-radio-dot--on' : ''}"></div>
+                </div>
+                <div class="paywall__plan-info">
+                  <span class="paywall__plan-label">Explain My Reading</span>
+                  <span class="paywall__plan-duration text-muted text-xs">5 min live session</span>
+                </div>
+                <div class="paywall__plan-price">₹49</div>
+              </div>
+              <p class="paywall__plan-desc text-sm text-muted">Your astrologer walks through today's cosmic card and what it means for your week.</p>
+            </div>
+
+            <!-- Plan 3 -->
+            <div class="paywall__plan ${state.selectedPlan === 'deep' ? 'paywall__plan--selected' : ''}" onclick="selectPlan('deep')">
+              <div class="paywall__plan-top">
+                <div class="paywall__plan-radio">
+                  <div class="paywall__plan-radio-dot ${state.selectedPlan === 'deep' ? 'paywall__plan-radio-dot--on' : ''}"></div>
+                </div>
+                <div class="paywall__plan-info">
+                  <span class="paywall__plan-label">Deep Dive</span>
+                  <span class="paywall__plan-duration text-muted text-xs">15 min live session</span>
+                </div>
+                <div class="paywall__plan-price">₹99</div>
+              </div>
+              <p class="paywall__plan-desc text-sm text-muted">Full discussion of your natal houses, transits, and your biggest life questions.</p>
+            </div>
+          </div>
+
+          <!-- Streak Reward Application -->
+          ${state.streak.count >= 7 ? `
+            <div class="paywall__reward-notice animate-slide-up delay-2">
+              <span>🎁</span>
+              <p class="text-sm">
+                <strong class="text-gold">7-day streak reward:</strong> You have a free 5-min session waiting. Applied automatically.
+              </p>
+            </div>
+          ` : ''}
+
+          <button class="btn btn--gold btn--full animate-slide-up delay-3" onclick="proceedToPay()">
+            Proceed to pay — ${state.streak.count >= 7 ? '₹0 (Reward)' : getPlanPriceLabel(state.selectedPlan)}
+          </button>
+
+          <!-- Cosmic Plus Subscription Card -->
+          <div class="paywall__plus glass-card animate-slide-up delay-4">
+            <div class="paywall__plus-header">
+              <div>
+                <p class="paywall__plus-title text-display gradient-text-violet">✦ Cosmic Plus</p>
+                <p class="text-xs text-muted mt-2">Everything included, every day</p>
+              </div>
+              <div class="paywall__plus-price">
+                <span class="paywall__plus-amount">₹149</span>
+                <span class="text-xs text-muted">/month</span>
+              </div>
+            </div>
+            <div class="paywall__plus-features">
+              <div class="paywall__plus-feature">
+                <span class="paywall__plus-feature-icon">🚫</span>
+                <span class="text-sm">Ad-free readings & priority queue</span>
+              </div>
+              <div class="paywall__plus-feature">
+                <span class="paywall__plus-feature-icon">💎</span>
+                <span class="text-sm">One free 5-min consult per month</span>
+              </div>
+            </div>
+            <button class="btn btn--primary btn--full mt-2" onclick="openPlusModal()">
+              ${state.hasPlus ? 'View Cosmic Plus' : 'Try Cosmic Plus — ₹149/month'}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if (state.paywallStep === 'pay') {
+    const isFree = state.streak.count >= 7;
+    target.innerHTML = `
+      <div class="paywall screen">
+        <header class="paywall__header">
+          <h1 class="text-display text-2xl">Confirm Payment</h1>
+        </header>
+        <div class="paywall__payment animate-slide-up">
+          <div class="paywall__payment-summary glass-card glass-card--gold">
+            <div class="flex justify-between items-center">
+              <span class="text-display text-sm">${getPlanLabel(state.selectedPlan)}</span>
+              <span class="text-display text-gold text-xl">${isFree ? '₹0' : getPlanPriceLabel(state.selectedPlan)}</span>
+            </div>
+            <p class="text-xs text-muted mt-2">${state.selectedPlan === 'quick' ? '2 min' : state.selectedPlan === 'explain' ? '5 min' : '15 min'} session with a live astrologer</p>
+          </div>
+
+          <div class="paywall__payment-form glass-card">
+            <p class="text-display text-sm text-muted mb-4">Payment details</p>
+            <div class="form-group">
+              <label class="form-label" for="pay-name">Name on card</label>
+              <input id="pay-name" class="form-input" type="text" placeholder="As on your card" value="${state.cardName}" oninput="state.cardName = this.value; validatePayment()" />
+            </div>
+            <div class="form-group mt-4">
+              <label class="form-label" for="pay-number">Card number</label>
+              <input id="pay-number" class="form-input paywall__card-input" type="text" placeholder="0000 0000 0000 0000" maxLength="19" value="${state.cardNum}" oninput="formatCardInput(this)" />
+            </div>
+            <div class="paywall__payment-row mt-4">
+              <div class="form-group" style="flex: 1">
+                <label class="form-label" for="pay-expiry">Expiry</label>
+                <input id="pay-expiry" class="form-input" type="text" placeholder="MM / YY" maxLength="7" />
+              </div>
+              <div class="form-group" style="flex: 1">
+                <label class="form-label" for="pay-cvv">CVV</label>
+                <input id="pay-cvv" class="form-input" type="password" placeholder="•••" maxLength="4" />
+              </div>
+            </div>
+          </div>
+
+          <div class="paywall__payment-trust">
+            <span class="text-xs text-muted">🔒 256-bit encrypted · PCI DSS compliant</span>
+          </div>
+
+          <button id="paywall-confirm-btn" class="btn btn--gold btn--full" onclick="triggerConfirmPayment()" ${!state.cardName.trim() || state.cardNum.replace(/\s/g,'').length < 16 ? 'disabled' : ''}>
+            Pay ${isFree ? '₹0' : getPlanPriceLabel(state.selectedPlan)} — Connect to Astrologer
+          </button>
+          
+          <button class="btn btn--ghost btn--full" onclick="cancelPayment()">
+            ← Back
+          </button>
+        </div>
+      </div>
+    `;
+  } else if (state.paywallStep === 'confirm') {
+    target.innerHTML = `
+      <div class="paywall screen">
+        <div class="paywall__confirm animate-scale-in">
+          <div class="paywall__confirm-icon">🔮</div>
+          <h2 class="text-display text-2xl text-center gradient-text-gold">You're connected!</h2>
+          <p class="text-sm text-muted text-center">
+            Your astrologer is reviewing your chart and today's reading. They'll join in under a minute.
+          </p>
+
+          <div class="paywall__confirm-card glass-card">
+            <div class="paywall__confirm-row">
+              <span class="text-muted text-sm">Session type</span>
+              <span class="text-sm font-medium">${getPlanLabel(state.selectedPlan)}</span>
+            </div>
+            <div class="paywall__confirm-row">
+              <span class="text-muted text-sm">Duration</span>
+              <span class="text-sm">${state.selectedPlan === 'quick' ? '2 mins' : state.selectedPlan === 'explain' ? '5 mins' : '15 mins'}</span>
+            </div>
+            <div class="paywall__confirm-row">
+              <span class="text-muted text-sm">Amount paid</span>
+              <span class="text-gold text-display text-sm">${state.streak.count >= 7 ? '₹0 (Reward)' : getPlanPriceLabel(state.selectedPlan)}</span>
+            </div>
+          </div>
+
+          <div class="paywall__confirm-waiting">
+            <div class="paywall__confirm-pulse"></div>
+            <p class="text-sm text-muted">Waiting for astrologer to join…</p>
+          </div>
+
+          <div class="paywall__confirm-upsell glass-card">
+            <p class="text-sm text-center">
+              <span class="text-gold">💎 </span>
+              Sessions like this are included free every month with <strong class="text-violet">Cosmic Plus</strong>. ₹149/month.
+            </p>
+          </div>
+          
+          <button class="btn btn--ghost btn--full mt-4" onclick="state.paywallStep = 'choose'; renderApp();">
+            Finish Session
+          </button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+window.selectPlan = (planName) => {
+  state.selectedPlan = planName;
+  renderApp();
+};
+
+window.proceedToPay = () => {
+  state.paywallStep = 'pay';
+  renderApp();
+};
+
+window.cancelPayment = () => {
+  state.paywallStep = 'choose';
+  renderApp();
+};
+
+window.formatCardInput = (el) => {
+  const val = el.value.replace(/\D/g, '').slice(0, 16);
+  const formatted = val.replace(/(.{4})/g, '$1 ').trim();
+  el.value = formatted;
+  state.cardNum = formatted;
+  validatePayment();
+};
+
+window.validatePayment = () => {
+  const btn = document.getElementById('paywall-confirm-btn');
+  const name = document.getElementById('pay-name').value.trim();
+  const digits = state.cardNum.replace(/\s/g, '');
+  
+  if (btn) {
+    btn.disabled = !name || digits.length < 16;
+  }
+};
+
+window.triggerConfirmPayment = () => {
+  state.paywallStep = 'confirm';
+  // Consumed streak reward if used
+  if (state.streak.count >= 7) {
+    state.streak.count = 0; // reset/consume reward
+    saveData();
+  }
+  renderApp();
+};
+
+function getPlanLabel(plan) {
+  if (plan === 'quick') return 'Quick Clarification';
+  if (plan === 'explain') return 'Explain My Reading';
+  return 'Deep Dive';
+}
+
+function getPlanPriceLabel(plan) {
+  if (plan === 'quick') return '₹29';
+  if (plan === 'explain') return '₹49';
+  return '₹99';
+}
+
+// ── Modals Controllers ──
+window.openPlusModal = () => {
+  const modal = document.getElementById('plus-modal');
+  modal.style.display = 'flex';
+  
+  if (state.hasPlus) {
+    document.getElementById('plus-modal-content').innerHTML = `
+      <div class="paywall__plus-success">
+        <div class="text-center" style="font-size: 48px; color: var(--violet-light);">✦</div>
+        <h2 class="text-display text-xl text-center gradient-text-violet">You are a Cosmic Plus member!</h2>
+        <p class="text-sm text-muted text-center">
+          Enjoy ad-free readings, priority queues, and monthly free consultations.
+        </p>
+        <button class="btn btn--primary btn--full" onclick="closePlusModal()">
+          Close
+        </button>
+      </div>
+    `;
+  }
+};
+
+window.closePlusModal = () => {
+  document.getElementById('plus-modal').style.display = 'none';
+};
+
+window.subscribeCosmicPlus = () => {
+  state.hasPlus = true;
+  saveData();
+  document.getElementById('plus-modal-content').innerHTML = `
+    <div class="paywall__plus-success">
+      <div class="text-center" style="font-size: 48px; color: var(--violet-light);">✦</div>
+      <h2 class="text-display text-xl text-center gradient-text-violet">Welcome to Cosmic Plus!</h2>
+      <p class="text-sm text-muted text-center">
+        Your subscription is active. Enjoy ad-free readings, priority access, and your monthly free session.
+      </p>
+      <button class="btn btn--primary btn--full" onclick="closePlusModal(); renderApp();">
+        Start exploring →
+      </button>
+    </div>
+  `;
+};
+
+window.showMilestoneModal = (days) => {
+  const modal = document.getElementById('milestone-modal');
+  const title = document.getElementById('milestone-title');
+  const text = document.getElementById('milestone-reward-text');
+  
+  title.innerText = `${days}-Day Streak!`;
+  text.innerText = days === 7 
+    ? 'Free 5-minute astrologer call' 
+    : days === 30 
+    ? 'Free full birth chart reading' 
+    : 'Cosmic profile reward';
+    
+  modal.style.display = 'flex';
+};
+
+window.closeMilestoneModal = () => {
+  document.getElementById('milestone-modal').style.display = 'none';
+};
+
+window.claimMilestoneReward = () => {
+  closeMilestoneModal();
+  switchView('pay');
+};
+
+// ── Helpers ──
+function getTodayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function getOffsetDate(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function getZodiacSign(dob) {
+  if (!dob) return ZODIAC_SIGNS[0];
+  const d = new Date(dob);
+  const month = d.getMonth() + 1;
+  const day = d.getDate();
+
+  if ((month === 3 && day >= 21) || (month === 4 && day <= 19)) return ZODIAC_SIGNS[0];
+  if ((month === 4 && day >= 20) || (month === 5 && day <= 20)) return ZODIAC_SIGNS[1];
+  if ((month === 5 && day >= 21) || (month === 6 && day <= 20)) return ZODIAC_SIGNS[2];
+  if ((month === 6 && day >= 21) || (month === 7 && day <= 22)) return ZODIAC_SIGNS[3];
+  if ((month === 7 && day >= 23) || (month === 8 && day <= 22)) return ZODIAC_SIGNS[4];
+  if ((month === 8 && day >= 23) || (month === 9 && day <= 22)) return ZODIAC_SIGNS[5];
+  if ((month === 9 && day >= 23) || (month === 10 && day <= 22)) return ZODIAC_SIGNS[6];
+  if ((month === 10 && day >= 23) || (month === 11 && day <= 21)) return ZODIAC_SIGNS[7];
+  if ((month === 11 && day >= 22) || (month === 12 && day <= 21)) return ZODIAC_SIGNS[8];
+  if ((month === 12 && day >= 22) || (month === 1 && day <= 19)) return ZODIAC_SIGNS[9];
+  if ((month === 1 && day >= 20) || (month === 2 && day <= 18)) return ZODIAC_SIGNS[10];
+  return ZODIAC_SIGNS[11];
+}
+
+function getDailyCard(signName) {
+  const templates = CARD_TEMPLATES[signName] || CARD_TEMPLATES['Aries'];
+  const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+  return templates[dayOfYear % templates.length];
+}
+
+function getCompatibility(sign1, sign2) {
+  const pct = (COMPAT_TABLE[sign1]?.[sign2]) ?? 70;
+  const tier = pct >= 80 ? 'high' : pct >= 60 ? 'medium' : 'low';
+  const descs = COMPAT_DESCRIPTIONS[tier];
+  const descIdx = (sign1.length + sign2.length) % descs.length;
+  return {
+    percentage: pct,
+    elements: `${ZODIAC_SIGNS.find(z => z.name === sign1)?.element} × ${ZODIAC_SIGNS.find(z => z.name === sign2)?.element}`,
+    description: descs[descIdx],
+  };
+}
+
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 5) return 'Still up? The cosmos see you ✨';
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  if (h < 21) return 'Good evening';
+  return 'Good night, stargazer';
+}
+
+function getCategoryColor(cat) {
+  const colors = {
+    Energy: '#FF6B6B', Love: '#E8618C', Career: '#F5C842', Growth: '#68B984',
+    Mind: '#5DADE2', Social: '#B39DFF', Clarity: '#F0E68C', Intuition: '#AED6F1',
+    Release: '#A569BD', Visibility: '#F39C12', Abundance: '#A9DFBF', Body: '#FDEBD0',
+  };
+  return colors[cat] || '#8A6EF0';
+}
+
+function buildShareUrl(mySign, myName) {
+  const payload = btoa(JSON.stringify({ sign: mySign, name: myName, ref: 'compat' }));
+  return `${window.location.origin}${window.location.pathname}?invite=${payload}`;
+}
+
+  </script>
+</body>
+
+</html>
